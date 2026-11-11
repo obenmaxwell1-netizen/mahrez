@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -295,12 +295,15 @@ ul{list-style:none}
 /* legacy — keep feat section working */
 .feat{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
 .feat-img .big{aspect-ratio:4/3;border-radius:var(--r2);background:url('https://images.unsplash.com/photo-1473445730015-841f29a9490b?w=900&q=80') center/cover no-repeat;position:relative;overflow:hidden}
-.feat-img .chip{position:absolute;bottom:20px;left:20px;right:20px;background:rgba(15,23,42,.75);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.12);border-radius:10px;padding:14px 16px;display:flex;flex-direction:column;gap:8px}
+.feat-img .chip{position:absolute;bottom:20px;left:20px;right:20px;background:rgba(15,23,42,.82);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.15);border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:9px;box-shadow:0 8px 32px rgba(0,0,0,.35)}
 .chip .r{display:flex;justify-content:space-between;align-items:center}
-.chip b{color:#fff;font-size:.88rem}
-.chip span{color:rgba(255,255,255,.5);font-size:.78rem}
-.pb{height:4px;background:rgba(255,255,255,.1);border-radius:2px;overflow:hidden}
-.pb i{display:block;height:100%;width:68%;background:var(--acc);border-radius:2px}
+.chip b{color:#fff;font-size:.88rem;letter-spacing:-.01em}
+.chip span{color:rgba(255,255,255,.6);font-size:.78rem}
+.chip .live-dot{width:7px;height:7px;border-radius:50%;background:#10b981;box-shadow:0 0 0 rgba(16,185,129,.5);animation:live-pulse 2s infinite;display:inline-block;flex-shrink:0}
+@keyframes live-pulse{0%{box-shadow:0 0 0 0 rgba(16,185,129,.7)}70%{box-shadow:0 0 0 6px rgba(16,185,129,0)}100%{box-shadow:0 0 0 0 rgba(16,185,129,0)}}
+.chip .chip-badge{background:rgba(29,78,216,.25);border:1px solid rgba(59,130,246,.4);color:#93c5fd;font-size:.68rem;font-weight:700;padding:2px 8px;border-radius:6px;letter-spacing:.05em;text-transform:uppercase}
+.pb{height:4px;background:rgba(255,255,255,.12);border-radius:2px;overflow:hidden}
+.pb i{display:block;height:100%;width:74%;background:linear-gradient(90deg,var(--acc) 0%,#3b82f6 100%);border-radius:2px}
 .feat-img .row{display:grid;grid-template-columns:1fr auto;gap:10px;margin-top:10px}
 .feat-img .small{aspect-ratio:16/9;border-radius:var(--r);background:url('https://images.unsplash.com/photo-1578575437130-527eed3abbec?w=600&q=80') center/cover no-repeat;opacity:.7}
 .feat-img .star{width:56px;height:56px;background:var(--acc);border-radius:var(--r);display:flex;align-items:center;justify-content:center;color:#fff;font-size:1.4rem;font-weight:700}
@@ -828,14 +831,9 @@ footer p.ft-p{font-size:.82rem;color:rgba(255,255,255,.4);margin-top:8px}
           <div class="htrack">
             <label for="hero-trk">Track a shipment</label>
             <form class="row" onsubmit="heroTrack(event)">
-              <input id="hero-trk" name="code" placeholder="e.g. MGT-2026-001" autocomplete="off" spellcheck="false" required>
+              <input id="hero-trk" name="code" autocomplete="off" spellcheck="false" required>
               <button class="btn" type="submit">Track</button>
             </form>
-            <div class="bar-p"><i></i></div>
-            <div class="status">
-              <span>In transit, Newark NJ</span>
-              <b>Arrives in 6 days</b>
-            </div>
           </div>
         </div>
       </div>
@@ -953,11 +951,17 @@ footer p.ft-p{font-size:.82rem;color:rgba(255,255,255,.4);margin-top:8px}
   </div><!-- /dark-belt -->
       <div class="feat">
         <div class="feat-img">
-          <div class="big" role="img" aria-label="Container ship at port">
+          <div class="big" role="img" aria-label="Freight logistics in transit">
             <div class="chip">
-              <div class="r"><b>MGT-2026-0042</b><span>40 ft HC</span></div>
+              <div class="r">
+                <b style="display:inline-flex;align-items:center;gap:7px"><span class="live-dot"></span>Live Fleet Monitoring</b>
+                <span class="chip-badge">Ontrac Priority</span>
+              </div>
               <div class="pb"><i></i></div>
-              <div class="r"><span>Houston to Rotterdam</span><span>ETA 6 days</span></div>
+              <div class="r">
+                <span>Dedicated Coordinator</span>
+                <b style="color:#10b981;font-weight:700">On Schedule</b>
+              </div>
             </div>
           </div>
           <div class="row" style="margin-top:10px">
@@ -1230,7 +1234,7 @@ footer p.ft-p{font-size:.82rem;color:rgba(255,255,255,.4);margin-top:8px}
       <div class="tcard">
         <div class="tc-head"><b>Track a shipment</b><span>Updated every scan</span></div>
         <form class="tc-row" id="t-form" onsubmit="sectionTrack(event)">
-          <input id="t-num" name="code" placeholder="e.g. MGT-2026-001" autocomplete="off" spellcheck="false" required>
+          <input id="t-num" name="code" autocomplete="off" spellcheck="false" required>
           <button class="btn" type="submit">Track</button>
         </form>
         <div class="tl" id="t-tl">
