@@ -1,9 +1,9 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>OntracShippingCompany | Freight, Parcels and Live Tracking</title>
+<title>Velo Freight Global | Freight, Parcels and Live Tracking</title>
 <meta name="description" content="Ocean, air and road freight, parcels, customs and express transport with one team that answers the phone. Get a quote or track a shipment.">
 <link rel="icon" href="Logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -13,8 +13,8 @@
 <style>
 /* ─── RESET & ROOT ───────────────────────────────────────────── */
 :root{
-  --acc:#1D4ED8;
-  --acc-h:#1e40af;
+  --acc:#FF8C00;
+  --acc-h:#e07800;
   --dark:#0f172a;
   --dark2:#1e293b;
   --white:#ffffff;
@@ -43,11 +43,11 @@ ul{list-style:none}
 
 /* ─── BUTTONS ───────────────────────────────────────────────── */
 .btn{display:inline-flex;align-items:center;gap:7px;background:var(--acc);color:#fff;font-family:var(--font);font-size:.87rem;font-weight:700;padding:11px 24px;border-radius:var(--r);border:2px solid var(--acc);cursor:pointer;white-space:nowrap;transition:var(--tr)}
-.btn:hover{background:var(--acc-h);border-color:var(--acc-h);transform:translateY(-1px);box-shadow:0 6px 20px rgba(29,78,216,.3)}
+.btn:hover{background:var(--acc-h);border-color:var(--acc-h);transform:translateY(-1px);box-shadow:0 6px 20px rgba(255,140,0,0.35)}
 .btn.ghost{background:transparent;color:var(--ink);border-color:var(--mid)}
-.btn.ghost:hover{border-color:var(--acc);color:var(--acc);background:rgba(29,78,216,.04);transform:none;box-shadow:none}
-.btn.ghost-w{background:transparent;color:#fff;border-color:rgba(255,255,255,.4)}
-.btn.ghost-w:hover{border-color:#fff;background:rgba(255,255,255,.12);transform:none;box-shadow:none}
+.btn.ghost:hover{border-color:var(--acc);color:var(--acc);background:rgba(255,140,0,0.06);transform:none;box-shadow:none}
+.btn.ghost-w{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,0.45)}
+.btn.ghost-w:hover{background:rgba(255,255,255,0.10);border-color:rgba(255,255,255,0.75);color:#fff;transform:translateY(-1px)}
 
 /* ════════════════════════════════════════════════════════════
    FLOATING PILL NAVBAR
@@ -90,8 +90,7 @@ ul{list-style:none}
 .s-logo img{
   height:72px;width:auto;object-fit:contain;
   /* converts logo to clean white on dark pill — industry standard approach */
-  filter:brightness(0) invert(1);
-  display:block;transition:filter .3s ease;
+  display:block;transition:filter .3s ease;filter:brightness(1.4) drop-shadow(0 1px 10px rgba(255,255,255,0.18));
 }
 /* when navbar goes white on scroll — restore full colour */
 #site.scrolled .s-logo img{
@@ -191,11 +190,16 @@ ul{list-style:none}
 
 /* ─── HERO ───────────────────────────────────────────────────── */
 .ph-hero{
-  background:#0f172a url('BackImage.jpeg') center/cover no-repeat;
-  position:relative;min-height:72vh;display:flex;flex-direction:column
+  background-color:#0f172a;
+  background-image:url('BackImage.png');
+  background-position:center center;
+  background-size:cover;
+  background-repeat:no-repeat;
+  background-attachment:scroll;
+  position:relative;min-height:70vh;display:flex;flex-direction:column
 }
-.ph-hero::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(5,12,30,.62) 0%,rgba(10,22,55,.50) 100%)}
-.hero-grid{flex:1;display:grid;grid-template-columns:220px 1fr;position:relative;z-index:2;min-height:72vh}
+.ph-hero::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(5,10,25,0.55) 0%,rgba(5,10,25,0.40) 100%)}
+.hero-grid{flex:1;display:grid;grid-template-columns:220px 1fr;position:relative;z-index:2;min-height:50vh}
 
 /* Sidebar */
 .side{display:flex;flex-direction:column;padding:36px 24px;border-right:1px solid rgba(255,255,255,.08)}
@@ -357,6 +361,14 @@ ul{list-style:none}
 }
 .panel.open::after{background:linear-gradient(to top,rgba(0,0,0,.65) 0%,rgba(0,0,0,.08) 50%,transparent 100%)}
 .panel:hover .img{transform:scale(1.07)}
+/* ── Video panels ── */
+.panel .pv{
+  position:absolute;inset:0;width:100%;height:100%;
+  object-fit:cover;object-position:center;
+  transition:transform .6s cubic-bezier(.4,0,.2,1);
+  pointer-events:none;display:block;
+}
+.panel:hover .pv{transform:scale(1.04)}
 /* vertical label — collapsed */
 .vt{
   position:absolute;left:50%;bottom:0;z-index:2;
@@ -412,11 +424,11 @@ ul{list-style:none}
 
 /* ─── HOW IT WORKS ───────────────────────────────────────────── */
 .how{position:relative}
-.how-stage{overflow:hidden;background:var(--gray)}
+.how-stage{overflow:visible;background:var(--gray);position:relative}
 .how-head{text-align:center;padding:56px 28px 36px}
 .how-head h2{font-size:clamp(1.6rem,3vw,2.4rem);font-weight:800;color:var(--dark);margin-bottom:12px}
 .how-head p{font-size:.95rem;color:var(--ink2)}
-.route{position:relative;height:56px;margin-bottom:8px}
+.route{position:relative;height:56px;margin-bottom:8px;padding:0 28px;box-sizing:border-box}
 .route .line{position:absolute;top:50%;left:0;right:0;height:3px;background:var(--mid);transform:translateY(-50%)}
 .route .fill{position:absolute;top:50%;left:0;height:3px;background:var(--acc);transform:translateY(-50%);transition:width .1s}
 /* — professional vehicle pill on the route line — */
@@ -678,16 +690,16 @@ footer p.ft-p{font-size:.82rem;color:rgba(255,255,255,.4);margin-top:8px}
   .hero-body{width:100% !important;max-width:100% !important;margin:0 !important;display:flex !important;flex-direction:column !important;align-items:center !important;text-align:center !important;box-sizing:border-box !important}
   .hero-body > div{width:100% !important;text-align:center !important;box-sizing:border-box !important}
   .hero-body h1{text-align:center !important}
-  .ctas{flex-direction:column !important;align-items:stretch !important;width:100% !important;gap:10px !important}
-  .ctas .btn,.ctas a{display:flex !important;width:100% !important;justify-content:center !important;text-align:center !important;box-sizing:border-box !important;margin:0 !important}
+  .ctas{flex-direction:row !important;align-items:center !important;justify-content:center !important;width:auto !important;gap:14px !important;flex-wrap:wrap !important}
+  .ctas .btn,.ctas a{display:inline-flex !important;width:auto !important;min-width:160px !important;justify-content:center !important;text-align:center !important;box-sizing:border-box !important;margin:0 !important}
   .htrack{width:100% !important;margin:0 !important;box-sizing:border-box !important}
   .rail-wrap{padding:0 16px 40px !important}
   .stats-row{grid-template-columns:1fr 1fr}
   .stats-row > div{border-right:none;border-bottom:1px solid var(--mid)}
   /* ── MOBILE SERVICES ACCORDION: vertical stack ── */
   .acc-row{flex-direction:column !important;height:auto !important;gap:8px !important;border-radius:16px !important;overflow:visible !important;}
-  .panel{flex:none !important;height:72px !important;border-radius:12px !important;overflow:hidden !important;transition:height .45s cubic-bezier(.4,0,.2,1) !important;}
-  .panel.open{height:280px !important;box-shadow:0 8px 32px rgba(29,78,216,.25) !important;border-radius:12px !important;}
+  .panel{flex:none !important;height:72px !important;border-radius:12px !important;overflow:hidden !important;transition:height .5s cubic-bezier(.4,0,.2,1) !important;cursor:pointer !important;-webkit-tap-highlight-color:transparent !important;touch-action:manipulation !important;user-select:none !important;-webkit-user-select:none !important;}
+  .panel.open{height:320px !important;box-shadow:0 8px 32px rgba(29,78,216,.20) !important;border-radius:12px !important;}
   .vt{writing-mode:horizontal-tb !important;transform:none !important;left:20px !important;bottom:50% !important;transform:translateY(50%) !important;font-size:.82rem !important;letter-spacing:.1em !important;}
   .panel.open .vt{opacity:0 !important;}
   .pc{padding:20px !important;}
@@ -701,6 +713,218 @@ footer p.ft-p{font-size:.82rem;color:rgba(255,255,255,.4);margin-top:8px}
   .p-head{flex-direction:column;align-items:flex-start}
   .ind-head{flex-direction:column}
 }
+
+/* ═══════════════════════════════════════════════════════
+   VELO FREIGHT GLOBAL — PROFESSIONAL DESIGN OVERHAUL
+   ═══════════════════════════════════════════════════════ */
+
+/* ─── ENHANCED ROOT COLORS ─────────────────────────────── */
+:root {
+  --orange: #FF8C00;
+  --orange-h: #e07800;
+  --orange-glow: rgba(255,140,0,0.25);
+  --navy: #050A30;
+  --navy2: #0a1240;
+  --navy3: #0f172a;
+  --pill-bg: rgba(5,10,48,0.75);
+}
+
+/* ─── NAVBAR PROFESSIONAL OVERHAUL ─────────────────────── */
+#site .in {
+  background: rgba(5,10,48,0.50) !important;
+  backdrop-filter: blur(32px) saturate(200%) brightness(0.95) !important;
+  -webkit-backdrop-filter: blur(32px) saturate(200%) brightness(0.95) !important;
+  border: 1px solid rgba(255,255,255,0.14) !important;
+  border-radius: 20px !important;
+  box-shadow: 0 8px 40px rgba(0,0,0,0.35), 0 1px 0 rgba(255,255,255,0.05) inset !important;
+}
+
+/* Logo image — transparent PNG, no white box */
+.s-logo img {
+  height: 48px !important;
+  width: auto !important;
+  object-fit: contain !important;
+  display: block !important;
+  filter: brightness(1.6) drop-shadow(0 0 8px rgba(255,255,255,0.28)) !important;
+  mix-blend-mode: normal !important;
+  background: transparent !important;
+}
+
+/* Logo text */
+.s-logo-name {
+  font-size: 1.0rem !important;
+  font-weight: 800 !important;
+  color: #ffffff !important;
+  letter-spacing: -0.02em !important;
+  line-height: 1.1 !important;
+}
+.s-logo-tag {
+  font-size: 0.52rem !important;
+  letter-spacing: 0.18em !important;
+  color: rgba(255,180,60,0.70) !important;
+  font-weight: 600 !important;
+  text-transform: uppercase !important;
+}
+
+/* Nav links */
+.s-nav a {
+  color: rgba(255,255,255,0.72) !important;
+  font-size: 0.84rem !important;
+  font-weight: 600 !important;
+  padding: 8px 14px !important;
+  border-radius: 10px !important;
+  transition: all 0.2s ease !important;
+  letter-spacing: 0.01em !important;
+}
+.s-nav a:hover {
+  color: #fff !important;
+  background: rgba(255,255,255,0.08) !important;
+}
+
+/* CTA button in nav */
+.s-btn-nav {
+  background: #FF8C00 !important;
+  color: #fff !important;
+  font-weight: 700 !important;
+  font-size: 0.82rem !important;
+  padding: 9px 20px !important;
+  border-radius: 8px !important;
+  box-shadow: none !important;
+  transition: all 0.2s ease !important;
+  letter-spacing: 0.01em !important;
+}
+.s-btn-nav:hover {
+  background: #e07800 !important;
+  transform: translateY(-1px) !important;
+  box-shadow: 0 4px 14px rgba(200,110,0,0.28) !important;
+}
+
+/* Sign in link */
+.hd-in {
+  color: rgba(255,255,255,0.65) !important;
+  font-weight: 600 !important;
+  font-size: 0.84rem !important;
+  transition: color 0.2s ease !important;
+  padding: 8px 12px !important;
+}
+.hd-in:hover { color: #fff !important; }
+
+/* ─── HERO SECTION PROFESSIONAL ────────────────────────── */
+.ph-hero {
+  background-color: #050A30 !important;
+  background-image: url('BackImage.png') !important;
+  background-position: center center !important;
+  background-size: cover !important;
+  background-repeat: no-repeat !important;
+  position: relative !important;
+  min-height: 70vh !important;
+}
+.ph-hero::before {
+  background: linear-gradient(135deg,
+    rgba(5,10,48,0.78) 0%,
+    rgba(5,10,30,0.60) 60%,
+    rgba(5,10,48,0.72) 100%) !important;
+}
+
+/* Hero sidebar */
+.side {
+  background: rgba(5,10,48,0.45) !important;
+  backdrop-filter: blur(16px) !important;
+  border-right: 1px solid rgba(255,255,255,0.07) !important;
+}
+.side nav a:hover, .side nav a.on {
+  background: rgba(255,140,0,0.12) !important;
+  color: #FF8C00 !important;
+}
+
+/* Hero heading */
+.hero-body h1 {
+  text-shadow: 0 2px 20px rgba(0,0,0,0.5) !important;
+}
+
+/* Track widget in hero */
+.trk-box {
+  background: rgba(5,10,48,0.65) !important;
+  backdrop-filter: blur(20px) !important;
+  border: 1px solid rgba(255,255,255,0.1) !important;
+  border-radius: 16px !important;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.35) !important;
+}
+
+/* ─── SERVICE CARDS PROFESSIONAL ───────────────────────── */
+.srv-card {
+  border: 1px solid rgba(255,140,0,0.1) !important;
+  transition: all 0.3s ease !important;
+  border-radius: 18px !important;
+}
+.srv-card:hover {
+  border-color: rgba(255,140,0,0.35) !important;
+  transform: translateY(-6px) !important;
+  box-shadow: 0 20px 50px rgba(255,140,0,0.12), 0 8px 20px rgba(0,0,0,0.15) !important;
+}
+
+/* ─── SECTION HEADINGS ──────────────────────────────────── */
+.sec-tag {
+  background: rgba(255,140,0,0.1) !important;
+  color: #FF8C00 !important;
+  border: 1px solid rgba(255,140,0,0.2) !important;
+  border-radius: 100px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.1em !important;
+}
+
+/* ─── BUTTONS — PROFESSIONAL REDESIGN ──────────────────── */
+
+/* Primary CTA — solid white pill, navy text, clean shadow */
+.btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  background: #ffffff !important;
+  color: #050A30 !important;
+  border: none !important;
+  border-radius: 8px !important;
+  padding: 11px 26px !important;
+  font-size: 0.86rem !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.02em !important;
+  box-shadow: 0 1px 8px rgba(0,0,0,0.20) !important;
+  transition: all 0.22s ease !important;
+  white-space: nowrap !important;
+}
+.btn:hover {
+  background: #f4f7ff !important;
+  color: #050A30 !important;
+  transform: translateY(-2px) !important;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.22) !important;
+}
+
+/* Ghost on dark backgrounds — slim outlined, white */
+.btn.ghost,
+.btn.ghost-w {
+  background: transparent !important;
+  color: rgba(255,255,255,0.88) !important;
+  border: 1.5px solid rgba(255,255,255,0.35) !important;
+  box-shadow: none !important;
+}
+.btn.ghost:hover,
+.btn.ghost-w:hover {
+  background: rgba(255,255,255,0.10) !important;
+  border-color: rgba(255,255,255,0.65) !important;
+  color: #ffffff !important;
+  transform: translateY(-1px) !important;
+  box-shadow: none !important;
+}
+
+/* ─── FOOTER ────────────────────────────────────────────── */
+.ft {
+  background: linear-gradient(180deg, #050A30 0%, #030720 100%) !important;
+  border-top: 1px solid rgba(255,140,0,0.12) !important;
+}
+.ft .logo img {
+  filter: drop-shadow(0 1px 6px rgba(0,0,0,0.30)) !important;
+  mix-blend-mode: normal !important;
+}
 </style>
 </head>
 <body id="top">
@@ -713,9 +937,9 @@ footer p.ft-p{font-size:.82rem;color:rgba(255,255,255,.4);margin-top:8px}
 
     <!-- Logo -->
     <a class="s-logo" href="#top">
-      <img src="Logo.png" alt="OntracShippingCompany">
+      <img src="Logo.png" alt="Velo Freight Global">
       <div class="s-logo-text">
-        <span class="s-logo-name">OntracShipping</span>
+        <span class="s-logo-name">Velo Freight Global</span>
         <span class="s-logo-tag">Shipping &amp; Logistics</span>
       </div>
     </a>
@@ -735,7 +959,7 @@ footer p.ft-p{font-size:.82rem;color:rgba(255,255,255,.4);margin-top:8px}
       <a class="hd-in" href="admin.html">Sign in</a>
       <a class="s-btn-nav" href="quote.html">Get a quote <span>→</span></a>
       <!-- Mobile: email button -->
-      <a class="nav-phone" href="mailto:info@ontracshippingcompany.com" aria-label="Email us">
+      <a class="nav-phone" href="mailto:contact@velofreightglobal.com" aria-label="Email us">
         <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg>
       </a>
       <!-- Mobile: grey hamburger square -->
@@ -753,7 +977,7 @@ footer p.ft-p{font-size:.82rem;color:rgba(255,255,255,.4);margin-top:8px}
 <div id="mnav" hidden>
   <div class="mn-in">
     <div class="mn-top">
-      <span class="mn-logo">Ontrac<span>ShippingCompany</span></span>
+      <span class="mn-logo">Velo Freight Global<span>Shipping &amp; Logistics</span></span>
       <button class="mn-x" id="mnx" aria-label="Close menu">×</button>
     </div>
     <form class="mn-trk" id="mntrk" onsubmit="trackFromMenu(event)">
@@ -781,7 +1005,7 @@ footer p.ft-p{font-size:.82rem;color:rgba(255,255,255,.4);margin-top:8px}
       <a class="btn ghost" href="admin.html">Sign in</a>
       <a class="btn" href="quote.html">Get a quote</a>
     </div>
-    <p class="mn-ct">Questions? <a href="mailto:info@ontracshippingcompany.com">info@ontracshippingcompany.com</a></p>
+    <p class="mn-ct">Questions? <a href="mailto:contact@velofreightglobal.com">contact@velofreightglobal.com</a></p>
   </div>
 </div>
 
@@ -796,7 +1020,7 @@ footer p.ft-p{font-size:.82rem;color:rgba(255,255,255,.4);margin-top:8px}
 
       <!-- Sidebar nav -->
       <aside class="side">
-        <a class="logo" href="#top"><img src="Logo.png" alt="OntracShippingCompany"></a>
+        <a class="logo" href="#top"><img src="Logo.png" alt="Velo Freight Global"></a>
         <nav aria-label="Main">
           <a class="on" href="#top">Home</a>
           <a href="#services">Services</a>
@@ -809,7 +1033,7 @@ footer p.ft-p{font-size:.82rem;color:rgba(255,255,255,.4);margin-top:8px}
           <span class="ic">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25c1.1.37 2.3.57 3.6.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>
           </span>
-          <span>Email us<b>info@ontracshippingcompany.com</b></span>
+          <span>Email us<b>contact@velofreightglobal.com</b></span>
         </div>
         <button class="side-menu" aria-label="Open menu" onclick="document.getElementById('burger').click()">
           <i></i><i></i><i></i>
@@ -955,7 +1179,7 @@ footer p.ft-p{font-size:.82rem;color:rgba(255,255,255,.4);margin-top:8px}
             <div class="chip">
               <div class="r">
                 <b style="display:inline-flex;align-items:center;gap:7px"><span class="live-dot"></span>Live Fleet Monitoring</b>
-                <span class="chip-badge">Ontrac Priority</span>
+                <span class="chip-badge">Velo Freight Global Priority</span>
               </div>
               <div class="pb"><i></i></div>
               <div class="r">
@@ -1041,7 +1265,7 @@ footer p.ft-p{font-size:.82rem;color:rgba(255,255,255,.4);margin-top:8px}
     <h2 class="c">Shipping and logistics services</h2>
     <div class="acc-row" id="acc">
       <div class="panel open" tabindex="0" role="button" aria-expanded="true">
-        <div class="img" style="background-image:url('https://images.unsplash.com/photo-1519122295308-bdb40916b529?w=900&q=80')"></div>
+        <video class="pv" src="Background Shipvideo.mp4" autoplay muted loop playsinline preload="metadata"></video>
         <span class="vt">Sea Shipping</span>
         <div class="pc">
           <div><h3>Sea Shipping</h3><p>Full and shared containers on weekly sailings, port to door, worldwide.</p></div>
@@ -1049,7 +1273,7 @@ footer p.ft-p{font-size:.82rem;color:rgba(255,255,255,.4);margin-top:8px}
         </div>
       </div>
       <div class="panel" tabindex="0" role="button" aria-expanded="false">
-        <div class="img" style="background-image:url('https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?w=900&q=80')"></div>
+        <video class="pv" src="Background Planevideo.mp4" autoplay muted loop playsinline preload="metadata"></video>
         <span class="vt">Air Freight</span>
         <div class="pc">
           <div><h3>Air Freight</h3><p>Express and standard airfreight to 192+ countries with live tracking on every flight.</p></div>
@@ -1057,7 +1281,7 @@ footer p.ft-p{font-size:.82rem;color:rgba(255,255,255,.4);margin-top:8px}
         </div>
       </div>
       <div class="panel" tabindex="0" role="button" aria-expanded="false">
-        <div class="img" style="background-image:url('https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=900&q=80')"></div>
+        <video class="pv" src="Background Carvideo.mp4" autoplay muted loop playsinline preload="metadata"></video>
         <span class="vt">Road Freight</span>
         <div class="pc">
           <div><h3>Road Freight</h3><p>FTL and LTL across all major lanes with GPS tracking and door-to-door delivery.</p></div>
@@ -1065,7 +1289,7 @@ footer p.ft-p{font-size:.82rem;color:rgba(255,255,255,.4);margin-top:8px}
         </div>
       </div>
       <div class="panel" tabindex="0" role="button" aria-expanded="false">
-        <div class="img" style="background-image:url('https://images.unsplash.com/photo-1553413077-190dd305871c?w=900&q=80')"></div>
+        <video class="pv" src="Background warevideo.mp4" autoplay muted loop playsinline preload="metadata"></video>
         <span class="vt">Warehousing</span>
         <div class="pc">
           <div><h3>Warehousing</h3><p>Racked storage with pick, pack and same-day dispatch from our bonded facilities.</p></div>
@@ -1291,7 +1515,7 @@ footer p.ft-p{font-size:.82rem;color:rgba(255,255,255,.4);margin-top:8px}
       <div class="rv-feat" role="img" aria-label="Team members moving cargo">
         <div class="rv-glass">
           <span class="stars" aria-label="5 out of 5">★★★★★</span>
-          <q>Our container was held at the port on a Friday night. OntracShippingCompany had the papers fixed and the box released by Saturday morning. That is why we stay.</q>
+          <q>Our container was held at the port on a Friday night. Velo Freight Global had the papers fixed and the box released by Saturday morning. That is why we stay.</q>
           <div class="who">
             <span class="av">DR</span>
             <span><b>Daniel R.</b><small>Operations lead, furniture importer</small></span>
@@ -1364,7 +1588,7 @@ footer p.ft-p{font-size:.82rem;color:rgba(255,255,255,.4);margin-top:8px}
           <a class="btn ghost" href="track.html">Track package</a>
         </div>
         <div class="lines">
-          <div><span>Email</span><b>info@ontracshippingcompany.com</b></div>
+          <div><span>Email</span><b>contact@velofreightglobal.com</b></div>
           <div><span>Hours</span><b>Mon–Fri 8:00–18:00, Sat 9:00–14:00</b></div>
         </div>
       </div>
@@ -1400,10 +1624,10 @@ footer p.ft-p{font-size:.82rem;color:rgba(255,255,255,.4);margin-top:8px}
   <div class="in">
     <div class="ft">
       <div>
-        <a class="logo" href="#top"><img src="Logo.png" alt="OntracShippingCompany"></a>
+        <a class="logo" href="#top"><img src="Logo.png" alt="Velo Freight Global"></a>
         <p>Ocean, air and road freight with one coordinator from quote to delivery.</p>
         <div class="contact-l">
-          <span>Email<b>info@ontracshippingcompany.com</b></span>
+          <span>Email<b>contact@velofreightglobal.com</b></span>
         </div>
       </div>
       <div>
@@ -1435,7 +1659,7 @@ footer p.ft-p{font-size:.82rem;color:rgba(255,255,255,.4);margin-top:8px}
       </div>
     </div>
     <div class="legal">
-      <span>© 2026 OntracShippingCompany. All rights reserved.</span>
+      <span>© 2026 Velo Freight Global. All rights reserved.</span>
       <span class="lg-links">
         <a href="#">Privacy policy</a>
         <a href="#">Terms of service</a>
@@ -1459,9 +1683,9 @@ footer p.ft-p{font-size:.82rem;color:rgba(255,255,255,.4);margin-top:8px}
       <svg viewBox="0 -960 960 960"><path d="M160-160q-33 0-56.5-23.5T80-240v-480q0-33 23.5-56.5T160-800h640q33 0 56.5 23.5T880-720v480q0 33-23.5 56.5T800-160H160Zm320-280L160-640v400h640v-400L480-440Zm0-80 320-200H160l320 200ZM160-640v-80 480-400Z"/></svg>
       <span>Get a quote<small>Fast response, same day</small></span>
     </a>
-    <a href="mailto:info@ontracshippingcompany.com">
+    <a href="mailto:contact@velofreightglobal.com">
       <svg viewBox="0 -960 960 960"><path d="M160-160q-33 0-56.5-23.5T80-240v-480q0-33 23.5-56.5T160-800h640q33 0 56.5 23.5T880-720v480q0 33-23.5 56.5T800-160H160Zm320-280L160-640v400h640v-400L480-440Zm0-80 320-200H160l320 200ZM160-640v-80 480-400Z"/></svg>
-      <span>Email us<small>info@ontracshippingcompany.com</small></span>
+      <span>Email us<small>contact@velofreightglobal.com</small></span>
     </a>
   </div>
   <button class="fab-b" id="fab-b" aria-label="Contact us" aria-expanded="false" aria-controls="fab-p">
@@ -1491,82 +1715,141 @@ footer p.ft-p{font-size:.82rem;color:rgba(255,255,255,.4);margin-top:8px}
   hdr();window.addEventListener('scroll',hdr,{passive:true});
 
   /* ── Services accordion ── */
-  var panels=[].slice.call(document.querySelectorAll('.panel')),t;
-  var fine=window.matchMedia('(hover:hover) and (pointer:fine)').matches;
-  function openPanel(p){panels.forEach(function(x){var on=x===p;x.classList.toggle('open',on);x.setAttribute('aria-expanded',on)})}
-  panels.forEach(function(p){
-    if(fine)p.addEventListener('mouseenter',function(){clearTimeout(t);t=setTimeout(function(){openPanel(p)},80)});
-    p.addEventListener('click',function(){openPanel(p)});
-    p.addEventListener('focus',function(){openPanel(p)});
-    p.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();openPanel(p)}});
-  });
-
-  /* ── How it works: truck tracks horizontal scroll of the cards rail ── */
   (function(){
-    var rail   = document.getElementById('rail');
-    var wrap   = rail && rail.parentElement;   /* .rail-wrap */
-    var route  = document.getElementById('route');
-    var truck  = document.getElementById('ltruck');
-    var rfill  = document.getElementById('rfill');
-    var cards  = rail ? [].slice.call(rail.children) : [];
-    if(!rail || !wrap || !truck) return;
+    var panels = Array.from(document.querySelectorAll('.panel'));
+    var isFine = window.matchMedia('(hover:hover) and (pointer:fine)').matches;
+    var hoverTimer;
 
-    /* make all cards visible immediately (no fade-in needed) */
+    function openPanel(target) {
+      panels.forEach(function(p) {
+        var on = (p === target);
+        p.classList.toggle('open', on);
+        p.setAttribute('aria-expanded', String(on));
+      });
+    }
+
+    panels.forEach(function(panel) {
+      /* Desktop hover */
+      if (isFine) {
+        panel.addEventListener('mouseenter', function() {
+          clearTimeout(hoverTimer);
+          hoverTimer = setTimeout(function(){ openPanel(panel); }, 60);
+        });
+      }
+
+      /* Keyboard / focus */
+      panel.addEventListener('focus', function(){ openPanel(panel); });
+      panel.addEventListener('keydown', function(e) {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault(); openPanel(panel);
+        }
+      });
+
+      /* Touch: track finger movement to separate tap from scroll */
+      var ptX = 0, ptY = 0, ptT = 0;
+      panel.addEventListener('touchstart', function(e) {
+        var t = e.touches[0];
+        ptX = t.clientX; ptY = t.clientY; ptT = Date.now();
+      }, { passive: true });
+      panel.addEventListener('touchend', function(e) {
+        var t = e.changedTouches[0];
+        var dx = Math.abs(t.clientX - ptX);
+        var dy = Math.abs(t.clientY - ptY);
+        if (dx < 12 && dy < 12 && (Date.now() - ptT) < 450) {
+          e.preventDefault(); /* block 300ms synthetic click */
+          openPanel(panel);
+        }
+      }, { passive: false });
+
+      /* Desktop click */
+      panel.addEventListener('click', function() {
+        if (isFine) openPanel(panel);
+      });
+    });
+
+    /* Play/pause videos when panel opens/closes */
+    function syncVideos() {
+      panels.forEach(function(p) {
+        var v = p.querySelector('video.pv');
+        if (!v) return;
+        if (p.classList.contains('open')) {
+          if (v.paused) v.play().catch(function(){});
+        } else {
+          v.pause();
+        }
+      });
+    }
+    /* Observe class changes on panels */
+    var mo = new MutationObserver(syncVideos);
+    panels.forEach(function(p) {
+      mo.observe(p, { attributes: true, attributeFilter: ['class'] });
+    });
+    /* Initial sync */
+    syncVideos();
+  })();
+
+    /* ── How it works: truck badge follows the horizontal scroll rail ── */
+  (function(){
+    var rail  = document.getElementById('rail');
+    var wrap  = rail && rail.parentElement;
+    var route = document.getElementById('route');
+    var truck = document.getElementById('ltruck');
+    var rfill = document.getElementById('rfill');
+    var cards = rail ? Array.from(rail.children) : [];
+    if (!rail || !wrap || !truck) return;
+
+    /* Show all cards immediately */
     cards.forEach(function(c){ c.classList.add('on'); });
 
-    var cur = 0, target = 0, ticking = false;
+    var cur = 0, rafId = null, lastScroll = -1;
 
     function getProgress(){
       var max = wrap.scrollWidth - wrap.clientWidth;
       return max > 0 ? Math.min(1, wrap.scrollLeft / max) : 0;
     }
 
-    function render(){
-      /* smooth interpolation — feels silky, not laggy */
-      cur += (target - cur) * 0.14;
-      if(Math.abs(target - cur) < 0.0003) cur = target;
+    function paint(prog){
+      /* smooth lerp */
+      cur += (prog - cur) * 0.16;
+      if (Math.abs(prog - cur) < 0.0005) cur = prog;
 
-      var tw = truck.offsetWidth;
-      var rw = route ? Math.max(0, route.clientWidth - tw) : 0;
-      var x  = cur * rw;
+      var tw = truck.offsetWidth || 130;
+      var rw = route ? Math.max(0, route.clientWidth - tw - 8) : 0;
+      var x  = Math.round(cur * rw);
 
       truck.style.left = x + 'px';
-      if(rfill) rfill.style.width = x + 'px';
+      if (rfill) rfill.style.width = x + 'px';
 
-      /* highlight the card closest to current position */
+      /* Highlight closest card */
       var idx = Math.round(cur * (cards.length - 1));
       cards.forEach(function(c, i){ c.classList.toggle('on', i === idx); });
-
-      if(Math.abs(cur - target) > 0.0003) requestAnimationFrame(render);
-      else ticking = false;
     }
 
-    function kick(){
-      target = getProgress();
-      if(!ticking){ ticking = true; requestAnimationFrame(render); }
+    /* RAF loop — polls scrollLeft every frame; reliable on all mobile browsers */
+    function loop(){
+      if (wrap.scrollLeft !== lastScroll) {
+        lastScroll = wrap.scrollLeft;
+        paint(getProgress());
+      }
+      rafId = requestAnimationFrame(loop);
     }
+    loop();
 
-    /* listen to horizontal scroll on the wrapper */
-    wrap.addEventListener('scroll', kick, { passive: true });
-
-    /* ── mouse drag support (desktop) ── */
+    /* Mouse drag support */
     var isDragging = false, startX = 0, startScroll = 0;
     wrap.addEventListener('mousedown', function(e){
-      isDragging = true;
-      startX = e.pageX - wrap.offsetLeft;
-      startScroll = wrap.scrollLeft;
+      isDragging = true; startX = e.pageX - wrap.offsetLeft; startScroll = wrap.scrollLeft;
       wrap.style.userSelect = 'none';
     });
     document.addEventListener('mousemove', function(e){
-      if(!isDragging) return;
-      var dx = e.pageX - wrap.offsetLeft - startX;
-      wrap.scrollLeft = startScroll - dx;
+      if (!isDragging) return;
+      wrap.scrollLeft = startScroll - (e.pageX - wrap.offsetLeft - startX);
     });
     document.addEventListener('mouseup', function(){ isDragging = false; wrap.style.userSelect = ''; });
 
-    /* initial paint */
-    kick();
-    window.addEventListener('resize', kick);
+    /* Initial position */
+    paint(0);
+    window.addEventListener('resize', function(){ paint(getProgress()); });
   })();
 
   /* World map canvas - draws continent outlines + animated trade routes */

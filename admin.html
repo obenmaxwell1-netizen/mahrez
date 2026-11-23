@@ -1,9 +1,9 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Admin Portal — OntracShippingCompany</title>
+  <title>Admin Portal — Velo Freight Global</title>
   <meta name="robots" content="noindex, nofollow" />
   <link rel="icon" href="Logo.png"/>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet" />
@@ -53,7 +53,76 @@
       .admin-main .flex.items-center.justify-between.mb-8 { flex-direction: column; align-items: flex-start; gap: 16px; }
       .admin-main .flex.items-center.gap-3 { width: 100%; justify-content: space-between; }
     }
-  </style>
+  
+/* ═══ VELO FREIGHT GLOBAL — PROFESSIONAL SHARED STYLES ═══ */
+:root {
+  --orange: #FF8C00;
+  --orange-h: #e07800;
+}
+
+/* Logo — transparent PNG, clean display */
+img[src="Logo.png"], .nav-logo-img, .footer-logo-img {
+  filter: drop-shadow(0 1px 6px rgba(0,0,0,0.28)) !important;
+  mix-blend-mode: normal !important;
+  background: transparent !important;
+}
+
+/* Nav logo on dark backgrounds */
+.nav-logo img, .s-logo img {
+  filter: drop-shadow(0 1px 6px rgba(0,0,0,0.28)) !important;
+  background: transparent !important;
+}
+
+/* CTA / accent buttons */
+.btn, .s-btn-nav, [class*="btn-orange"], [class*="cta-btn"] {
+  background: linear-gradient(135deg, #d97b00, #c06800) !important;
+  box-shadow: 0 2px 10px rgba(200,110,0,0.20) !important;
+  border-radius: 12px !important;
+  color: #fff !important;
+  border-color: transparent !important;
+  font-weight: 700 !important;
+}
+.btn:hover {
+  transform: translateY(-2px) !important;
+  box-shadow: 0 8px 28px rgba(255,140,0,0.5) !important;
+}
+
+/* ─── PROFESSIONAL BUTTONS OVERRIDE ─── */
+.btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  background: #ffffff !important;
+  color: #050A30 !important;
+  border: none !important;
+  border-radius: 8px !important;
+  padding: 11px 26px !important;
+  font-size: 0.86rem !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.02em !important;
+  box-shadow: 0 1px 8px rgba(0,0,0,0.18) !important;
+  transition: all 0.22s ease !important;
+  white-space: nowrap !important;
+  cursor: pointer !important;
+}
+.btn:hover {
+  background: #f4f7ff !important;
+  color: #050A30 !important;
+  transform: translateY(-2px) !important;
+  box-shadow: 0 5px 18px rgba(0,0,0,0.20) !important;
+}
+.btn.ghost, .btn.ghost-w {
+  background: transparent !important;
+  color: rgba(255,255,255,0.88) !important;
+  border: 1.5px solid rgba(255,255,255,0.35) !important;
+  box-shadow: none !important;
+}
+.btn.ghost:hover, .btn.ghost-w:hover {
+  background: rgba(255,255,255,0.10) !important;
+  border-color: rgba(255,255,255,0.65) !important;
+  color: #fff !important;
+}
+</style>
 </head>
 <body class="font-inter bg-navy-700 text-white" style="background: #050A30;">
 
@@ -70,7 +139,7 @@
       <!-- Logo -->
       <div class="text-center mb-10">
         <div class="inline-flex items-center gap-3 mb-6">
-          <img src="Logo.png" alt="OntracShippingCompany" style="height:65px;width:auto;object-fit:contain;filter:brightness(0) invert(1);">
+          <img src="Logo.png" alt="Velo Freight Global" style="height:65px;width:auto;object-fit:contain;filter:drop-shadow(0 2px 8px rgba(255,140,0,0.2));">
           <div class="text-left">
             <div class="text-white/40 text-xs mt-1">Operations Control Centre</div>
           </div>
@@ -137,7 +206,7 @@
     <aside id="admin-sidebar" class="admin-sidebar" style="background:rgba(3,8,32,0.95);display:flex;flex-direction:column;padding:16px;position:fixed;top:0;left:0;height:100%;z-index:40;overflow-y:auto;border-right:1px solid rgba(255,255,255,0.05);">
       <!-- Logo -->
       <div class="flex items-center gap-3 mb-8 px-2 pt-2">
-        <img src="Logo.png" alt="OntracShippingCompany" style="height:44px;width:auto;object-fit:contain;filter:brightness(0) invert(1);opacity:.9;">
+        <img src="Logo.png" alt="Velo Freight Global" style="height:44px;width:auto;object-fit:contain;filter:drop-shadow(0 2px 8px rgba(255,140,0,0.2));opacity:.9;">
         <div>
           <div class="text-orange-500 text-[10px] font-bold tracking-wider">MGT COMMAND CENTRE</div>
         </div>

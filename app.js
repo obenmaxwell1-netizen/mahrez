@@ -1,5 +1,5 @@
-﻿/* ==========================================
-   OntracShippingCompany — Main App JavaScript
+/* ==========================================
+   Velo Freight Global — Main App JavaScript
    ==========================================
    Modules:
      1. Supabase Client
@@ -16,8 +16,8 @@
 // â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 // 1. SUPABASE CLIENT
 // â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
-const SUPABASE_URL = 'https://vaoqbcsiwkblareyjkdf.supabase.co';
-const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InZhb3FiY3Npd2tibGFyZXlqa2RmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTM0NTA2NzYsImV4cCI6MjEwOTAyNjY3Nn0.2fmGW4pDIokX9VvcZCmBRHB2--du5IJNkQlwnSfWtKg';
+const SUPABASE_URL = 'https://qsheeklcqpuozsbsdete.supabase.co';
+const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFzaGVla2xjcXB1b3pzYnNkZXRlIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTUzMzkyMzgsImV4cCI6MjExMDkxNTIzOH0.yaIkcTiSAlQnLLJh6ylHhXEPVM4ijbOFQEkStKiEtWE';
 
 const { createClient } = supabase;
 const db = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
@@ -146,7 +146,7 @@ const MapController = (() => {
     const url = `https://nominatim.openstreetmap.org/search?q=${encoded}&format=json&limit=1`;
     try {
       const res = await fetch(url, {
-        headers: { 'Accept-Language': 'en', 'User-Agent': 'OntracShippingTrace/1.0' }
+        headers: { 'Accept-Language': 'en', 'User-Agent': 'Velo Freight GlobalTrace/1.0' }
       });
       const data = await res.json();
       if (data && data.length > 0) {
@@ -1060,7 +1060,7 @@ const UIController = (() => {
           '<div style="width:8px;height:8px;background:#22c55e;border-radius:50%;"></div>' +
           '<span style="font-size:11px;color:#6b7280;font-weight:500;">' + urls.length + ' official photo' + (urls.length > 1 ? 's' : '') + ' \u00b7 Tap to view full size</span>' +
         '</div>' +
-        '<span style="font-size:10px;color:#d1d5db;font-weight:500;">Verified by OntracShippingCompany</span>' +
+        '<span style="font-size:10px;color:#d1d5db;font-weight:500;">Verified by Velo Freight Global</span>' +
       '</div>';
 
       card.style.display = 'block';
@@ -1380,7 +1380,7 @@ window.downloadWaybill = function() {
   if (!shipment) return;
 
   const content = `
-    OntracShippingCompany — OFFICIAL WAYBILL
+    Velo Freight Global — OFFICIAL WAYBILL
     ========================================
     Tracking Number: ${shipment.tracking_number}
     Status:          ${shipment.status}
@@ -1399,8 +1399,8 @@ window.downloadWaybill = function() {
     Generated: ${new Date().toLocaleString()}
     Coordinates: ${shipment.lat?.toFixed(4)}, ${shipment.lng?.toFixed(4)}
     
-    This is an official waybill from OntracShippingCompany.
-    OntracShippingCompany | info@ontracshippingcompany.com
+    This is an official waybill from Velo Freight Global.
+    Velo Freight Global | contact@velofreightglobal.com
   `;
 
   const blob = new Blob([content], { type: 'text/plain' });
@@ -1421,7 +1421,7 @@ window.shareTracking = function() {
   const url = `${window.location.origin}${window.location.pathname}?track=${shipment.tracking_number}`;
 
   if (navigator.share) {
-    navigator.share({ title: 'OntracShippingCompany', text: `Track shipment ${shipment.tracking_number}`, url });
+    navigator.share({ title: 'Velo Freight Global', text: `Track shipment ${shipment.tracking_number}`, url });
   } else {
     navigator.clipboard.writeText(url).then(() => {
       UIController.showRealtimeNotification('🔗 Tracking link copied to clipboard!');
@@ -1453,7 +1453,7 @@ document.addEventListener('DOMContentLoaded', () => {
   QuoteFormHandler.init();
   checkURLTracking();
 
-  console.log('%c🚚 OntracShippingCompany', 'color: #2563EB; font-size: 18px; font-weight: bold;');
+  console.log('%c🚚 Velo Freight Global', 'color: #2563EB; font-size: 18px; font-weight: bold;');
 
   // ── Bridge: hero tracking widget on new index.html ──
   // The new sidebar hero has window.trackShipment() defined inline.
