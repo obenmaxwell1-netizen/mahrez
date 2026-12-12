@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Track Shipment — Velo Freight Global</title>
-  <meta name="description" content="Track your Velo Freight Global shipment in real-time. Live GPS updates, milestone history, and interactive map."/>
+  <title>Track Shipment — Cargosteads</title>
+  <meta name="description" content="Track your Cargosteads shipment in real-time. Live GPS updates, milestone history, and interactive map."/>
   <link rel="icon" href="Logo.png"/>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
@@ -210,7 +210,7 @@
     .live-dot { width: 7px; height: 7px; background: #5b21b6; border-radius: 50%; animation: pulse 1.5s ease-in-out infinite; }
     @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.5;transform:scale(0.85)} }
   
-/* ═══ VELO FREIGHT GLOBAL — PROFESSIONAL SHARED STYLES ═══ */
+/* ═══ CARGOSTEADS — PROFESSIONAL SHARED STYLES ═══ */
 :root {
   --orange: #FF8C00;
   --orange-h: #e07800;
@@ -286,7 +286,7 @@ img[src="Logo.png"], .nav-logo-img, .footer-logo-img {
   <nav class="track-navbar">
     <a href="index.html" class="nav-logo">
       <div class="nav-logo-icon">
-        <img src="Logo.png" alt="Velo Freight Global Logo" style="height:62px;width:auto;object-fit:contain;filter:drop-shadow(0 2px 8px rgba(255,140,0,0.2));opacity:.92;display:block;">
+        <img src="Logo.png" alt="Cargosteads Logo" style="height:62px;width:auto;object-fit:contain;filter:drop-shadow(0 2px 8px rgba(255,140,0,0.2));opacity:.92;display:block;">
       </div>
     </a>
     <a href="index.html" class="nav-back-btn">
@@ -312,7 +312,7 @@ img[src="Logo.png"], .nav-logo-img, .footer-logo-img {
             <svg class="search-input-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
             </svg>
-            <input id="track-input" class="search-input" type="text" placeholder="Enter tracking number (e.g. SFL-2026-001)" autocomplete="off" spellcheck="false"/>
+            <input id="track-input" class="search-input" type="text" placeholder="Enter tracking number (e.g. CGS-2026-001)" autocomplete="off" spellcheck="false"/>
           </div>
           <button id="track-btn" class="search-btn" onclick="doTrack()">
             <span id="track-btn-text">Track Now</span>
@@ -330,7 +330,7 @@ img[src="Logo.png"], .nav-logo-img, .footer-logo-img {
     <div id="state-idle" class="state-idle">
       <div class="state-icon">📦</div>
       <div class="state-title">Ready to Track</div>
-      <p class="state-sub">Enter your Velo Freight Global tracking number above to see live shipment status, GPS location, and milestone history.</p>
+      <p class="state-sub">Enter your Cargosteads tracking number above to see live shipment status, GPS location, and milestone history.</p>
     </div>
 
     <!-- Loading State -->
@@ -610,7 +610,7 @@ img[src="Logo.png"], .nav-logo-img, .footer-logo-img {
         .pkg-thumb .zoom-icon{position:absolute;top:8px;right:8px;background:rgba(255,255,255,0.18);backdrop-filter:blur(6px);color:#fff;width:28px;height:28px;border-radius:8px;display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .2s;}
         .pkg-thumb:hover .zoom-icon{opacity:1;}
       
-/* ═══ VELO FREIGHT GLOBAL — PROFESSIONAL SHARED STYLES ═══ */
+/* ═══ CARGOSTEADS — PROFESSIONAL SHARED STYLES ═══ */
 :root {
   --orange: #FF8C00;
   --orange-h: #e07800;
@@ -717,8 +717,8 @@ img[src="Logo.png"], .nav-logo-img, .footer-logo-img {
   <script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.5/dist/JsBarcode.all.min.js"></script>
   <script>
   // â”€â”€ Supabase â”€â”€
-  const SUPABASE_URL = 'https://qsheeklcqpuozsbsdete.supabase.co';
-  const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFzaGVla2xjcXB1b3pzYnNkZXRlIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTUzMzkyMzgsImV4cCI6MjExMDkxNTIzOH0.yaIkcTiSAlQnLLJh6ylHhXEPVM4ijbOFQEkStKiEtWE';
+  const SUPABASE_URL = 'https://qmneufxvhuelqutrenth.supabase.co';
+  const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFtbmV1Znh2aHVlbHF1dHJlbnRoIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTcwMzAwOTMsImV4cCI6MjExMjYwNjA5M30.qczAqRS8snEIzTtOBDdE2QIAE6wEq2XFZCxBg_uKui8';
   const { createClient } = supabase;
   const db = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
@@ -1070,7 +1070,7 @@ img[src="Logo.png"], .nav-logo-img, .footer-logo-img {
   function doDownloadWaybill() {
     if (!currentShipment) return;
     const s = currentShipment;
-    const content = `Velo Freight Global — OFFICIAL WAYBILL\n${'='.repeat(46)}\nTracking Number: ${s.tracking_number}\nStatus:          ${s.status}\n\nSENDER:   ${s.sender_name || '—'}\nRECEIVER: ${s.receiver_name || '—'}\n\nORIGIN:      ${s.origin || '—'}\nDESTINATION: ${s.destination || '—'}\n\nWEIGHT:   ${s.weight ? s.weight + ' kg' : '—'}\nCONTENTS: ${s.description || '—'}\nEST. DELIVERY: ${s.estimated_delivery || '—'}\n\n${'='.repeat(46)}\nGenerated: ${new Date().toLocaleString()}\n\nThis is an official waybill from Velo Freight Global.\ncontact@velofreightglobal.com`;
+    const content = `Cargosteads — OFFICIAL WAYBILL\n${'='.repeat(46)}\nTracking Number: ${s.tracking_number}\nStatus:          ${s.status}\n\nSENDER:   ${s.sender_name || '—'}\nRECEIVER: ${s.receiver_name || '—'}\n\nORIGIN:      ${s.origin || '—'}\nDESTINATION: ${s.destination || '—'}\n\nWEIGHT:   ${s.weight ? s.weight + ' kg' : '—'}\nCONTENTS: ${s.description || '—'}\nEST. DELIVERY: ${s.estimated_delivery || '—'}\n\n${'='.repeat(46)}\nGenerated: ${new Date().toLocaleString()}\n\nThis is an official waybill from Cargosteads.\ncontact@cargosteads.com`;
     const blob = new Blob([content], { type: 'text/plain' });
     const url  = URL.createObjectURL(blob);
     const a    = document.createElement('a');
@@ -1086,7 +1086,7 @@ img[src="Logo.png"], .nav-logo-img, .footer-logo-img {
     if (!currentShipment) return;
     const url = window.location.href;
     if (navigator.share) {
-      navigator.share({ title: 'Velo Freight Global', text: `Track shipment ${currentShipment.tracking_number}`, url });
+      navigator.share({ title: 'Cargosteads', text: `Track shipment ${currentShipment.tracking_number}`, url });
     } else {
       navigator.clipboard.writeText(url).then(() => showToast('🔗 Tracking link copied to clipboard!'));
     }
@@ -1510,7 +1510,7 @@ img[src="Logo.png"], .nav-logo-img, .footer-logo-img {
 <!-- Smartsupp Live Chat script -->
 <script type="text/javascript">
 var _smartsupp = _smartsupp || {};
-_smartsupp.key = 'd341c7274ed6821de2c8a312354d18943c1c0930';
+_smartsupp.key = 'f86c26982823650c51e6ec3e5b24589a37ceb448';
 window.smartsupp||(function(d) {
   var s,c,o=smartsupp=function(){ o._.push(arguments)};o._=[];
   s=d.getElementsByTagName('script')[0];c=d.createElement('script');

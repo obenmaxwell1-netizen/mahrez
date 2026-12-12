@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Admin Portal — Velo Freight Global</title>
+  <title>Admin Portal — Cargosteads</title>
   <meta name="robots" content="noindex, nofollow" />
   <link rel="icon" href="Logo.png"/>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet" />
@@ -54,7 +54,7 @@
       .admin-main .flex.items-center.gap-3 { width: 100%; justify-content: space-between; }
     }
   
-/* ═══ VELO FREIGHT GLOBAL — PROFESSIONAL SHARED STYLES ═══ */
+/* ═══ CARGOSTEADS — PROFESSIONAL SHARED STYLES ═══ */
 :root {
   --orange: #FF8C00;
   --orange-h: #e07800;
@@ -139,7 +139,7 @@ img[src="Logo.png"], .nav-logo-img, .footer-logo-img {
       <!-- Logo -->
       <div class="text-center mb-10">
         <div class="inline-flex items-center gap-3 mb-6">
-          <img src="Logo.png" alt="Velo Freight Global" style="height:65px;width:auto;object-fit:contain;filter:drop-shadow(0 2px 8px rgba(255,140,0,0.2));">
+          <img src="Logo.png" alt="Cargosteads" style="height:65px;width:auto;object-fit:contain;filter:drop-shadow(0 2px 8px rgba(255,140,0,0.2));">
           <div class="text-left">
             <div class="text-white/40 text-xs mt-1">Operations Control Centre</div>
           </div>
@@ -206,9 +206,9 @@ img[src="Logo.png"], .nav-logo-img, .footer-logo-img {
     <aside id="admin-sidebar" class="admin-sidebar" style="background:rgba(3,8,32,0.95);display:flex;flex-direction:column;padding:16px;position:fixed;top:0;left:0;height:100%;z-index:40;overflow-y:auto;border-right:1px solid rgba(255,255,255,0.05);">
       <!-- Logo -->
       <div class="flex items-center gap-3 mb-8 px-2 pt-2">
-        <img src="Logo.png" alt="Velo Freight Global" style="height:44px;width:auto;object-fit:contain;filter:drop-shadow(0 2px 8px rgba(255,140,0,0.2));opacity:.9;">
+        <img src="Logo.png" alt="Cargosteads" style="height:44px;width:auto;object-fit:contain;filter:drop-shadow(0 2px 8px rgba(255,140,0,0.2));opacity:.9;">
         <div>
-          <div class="text-orange-500 text-[10px] font-bold tracking-wider">MGT COMMAND CENTRE</div>
+          <div class="text-orange-500 text-[10px] font-bold tracking-wider">CARGOSTEADS COMMAND CENTRE</div>
         </div>
       </div>
 
@@ -379,7 +379,7 @@ img[src="Logo.png"], .nav-logo-img, .footer-logo-img {
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <label class="block text-white/60 text-xs font-medium mb-2 uppercase tracking-wider">Tracking Number</label>
-                  <input id="cs-tracking" type="text" placeholder="e.g. MGT-2026-001" class="admin-input w-full bg-white/5 border border-white/10 text-white placeholder-white/20 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-orange-500 transition-all" required />
+                  <input id="cs-tracking" type="text" placeholder="e.g. CGS-2026-001" class="admin-input w-full bg-white/5 border border-white/10 text-white placeholder-white/20 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-orange-500 transition-all" required />
                   <button type="button" onclick="generateTrackingId()" class="text-orange-400 text-xs mt-1 hover:text-orange-300">⚡ Auto-generate</button>
                 </div>
                 <div>
@@ -1157,6 +1157,17 @@ img[src="Logo.png"], .nav-logo-img, .footer-logo-img {
       });
     });
   </script>
-<!-- Chat widget removed from admin panel -->
+<!-- Smartsupp Live Chat script -->
+<script type="text/javascript">
+var _smartsupp = _smartsupp || {};
+_smartsupp.key = 'f86c26982823650c51e6ec3e5b24589a37ceb448';
+window.smartsupp||(function(d) {
+  var s,c,o=smartsupp=function(){ o._.push(arguments)};o._=[];
+  s=d.getElementsByTagName('script')[0];c=d.createElement('script');
+  c.type='text/javascript';c.charset='utf-8';c.async=true;
+  c.src='https://www.smartsuppchat.com/loader.js?';s.parentNode.insertBefore(c,s);
+})(document);
+</script>
+<noscript>Powered by <a href="https://www.smartsupp.com" target="_blank">Smartsupp</a></noscript>
 </body>
 </html>

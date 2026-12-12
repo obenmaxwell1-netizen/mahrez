@@ -1,6 +1,6 @@
 -- ─────────────────────────────────────────────────────────────────────────────
--- ACE TRACKING WEBSITE — COMPLETE DATABASE SETUP
--- Run this entire script in the Supabase SQL Editor for project: vaoqbcsiwkblareyjkdf
+-- CARGOSTEADS — COMPLETE DATABASE SETUP
+-- Run this entire script in the Supabase SQL Editor for project: qmneufxvhuelqutrenth
 -- ─────────────────────────────────────────────────────────────────────────────
 
 -- Enable UUID extension
@@ -190,5 +190,5 @@ ALTER TABLE public.shipments
 -- Tables: shipments, milestones, route_stops, quote_requests
 -- Storage: assets, package-images (both public)
 -- All RLS policies are open (public read/write)
--- Project: vaoqbcsiwkblareyjkdf.supabase.co
+-- Project: qmneufxvhuelqutrenth.supabase.co
 -- ─────────────────────────────────────────────────────────

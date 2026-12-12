@@ -1,4 +1,4 @@
-// PrimeTrackCargo — Email Edge Function (Brevo)
+// Cargosteads — Email Edge Function (Brevo)
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -34,7 +34,7 @@ Deno.serve(async (req) => {
         "Content-Type": "application/json",
       },
       body: JSON.stringify({
-        sender: { name: "PrimeTrackCargo", email: "contact@primetrackcargo.com" },
+        sender: { name: "Cargosteads", email: "contact@cargosteads.com" },
         to: recipients,
         subject,
         htmlContent: html,
@@ -44,21 +44,21 @@ Deno.serve(async (req) => {
     const data = await brevoResponse.json().catch(() => ({}));
 
     if (!brevoResponse.ok) {
-      console.error("[MGT] Brevo error:", JSON.stringify(data));
+      console.error("[Cargosteads] Brevo error:", JSON.stringify(data));
       return new Response(
         JSON.stringify({ error: data?.message || "Brevo API error", details: data }),
         { status: 500, headers: { ...corsHeaders, "Content-Type": "application/json" } }
       );
     }
 
-    console.log("[MGT] Email sent via Brevo:", data.messageId);
+    console.log("[Cargosteads] Email sent via Brevo:", data.messageId);
     return new Response(
       JSON.stringify({ success: true, id: data.messageId }),
       { status: 200, headers: { ...corsHeaders, "Content-Type": "application/json" } }
     );
 
   } catch (err) {
-    console.error("[MGT] Unexpected error:", err);
+    console.error("[Cargosteads] Unexpected error:", err);
     return new Response(
       JSON.stringify({ error: String(err) }),
       { status: 500, headers: { ...corsHeaders, "Content-Type": "application/json" } }
