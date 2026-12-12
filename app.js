@@ -1400,7 +1400,7 @@ window.downloadWaybill = function() {
     Coordinates: ${shipment.lat?.toFixed(4)}, ${shipment.lng?.toFixed(4)}
     
     This is an official waybill from Cargosteads.
-    Cargosteads | contact@cargosteads.com
+    Cargosteads | +1 (901) 210-4521 | contact@cargosteads.com
   `;
 
   const blob = new Blob([content], { type: 'text/plain' });
