@@ -1102,7 +1102,7 @@ function showEmailResultDialog({ success, email, tracking, errMsg }) {
        📬 <strong>Please check the Inbox AND the Spam/Junk folder</strong> — emails from new senders sometimes land in spam the first time.`
     : `Status was saved to the database, but the email could not be sent.<br><br>
        <strong>Error:</strong> <code style="color:#f87171">${errMsg || 'Unknown error'}</code><br><br>
-       Check the browser Console (F12 → Console) for details tagged <code>[PLT]</code>.`;
+       Check the browser Console (F12 → Console) for details tagged <code>[Cargosteads]</code>.`;
   const btnColor = success ? '#22c55e' : '#ef4444';
 
   dlg.innerHTML = `
@@ -1305,7 +1305,8 @@ function getEmailTemplate(p) {
         <table width="100%" cellpadding="0" cellspacing="0" border="0"><tr>
           <td style="width:50%;padding-right:16px;">
             <p style="margin:0 0 6px;color:#374151;font-size:13px;font-weight:700;">📧 Customer Support</p>
-            <a href="mailto:contact@cargosteads.com" style="color:#FF8C00;font-size:13px;text-decoration:none;font-weight:600;">contact@cargosteads.com</a>
+            <a href="mailto:contact@cargosteads.com" style="color:#FF8C00;font-size:13px;text-decoration:none;font-weight:600;">contact@cargosteads.com</a><br>
+            <a href="tel:+19012104521" style="color:#374151;font-size:12px;text-decoration:none;font-weight:600;">+1 (901) 210-4521</a>
           </td>
           <td style="width:50%;padding-left:16px;border-left:1px solid #e5e7eb;">
             <p style="margin:0 0 6px;color:#374151;font-size:13px;font-weight:700;">🌐 Track Online</p>
@@ -1363,35 +1364,64 @@ async function handleUpdateWithEmail(shipmentData, shouldNotify) {
     toast(`📧 Sending notification email to ${client_email}…`);
 
     try {
-      // Call Vercel serverless function — uses Resend API to deliver emails
       const emailHtml = getEmailTemplate({ tracking_number, status, status_reason, updated_at: isoDate });
-      const res = await fetch('/api/send-email', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
-          to: client_email,
-          subject: `Shipment Update: ${tracking_number} — ${status}`,
-          html: emailHtml,
-          tracking_number,
-          status,
-          client_email,
-        }),
-      });
+      const emailPayload = {
+        to: client_email,
+        subject: `Shipment Update: ${tracking_number} — ${status}`,
+        html: emailHtml,
+        tracking_number,
+        status,
+        status_reason: status_reason || '',
+        client_email,
+        updated_at: isoDate,
+      };
 
-      const resData = await res.json().catch(() => ({}));
+      // Primary: Supabase Edge Function (uses server-side RESEND_API_KEY secret)
+      let res = null;
+      let resData = {};
+      try {
+        res = await fetch(EDGE_FUNCTION_URL, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'apikey': SUPABASE_ANON_KEY,
+            'Authorization': `Bearer ${SUPABASE_ANON_KEY}`,
+          },
+          body: JSON.stringify(emailPayload),
+        });
+        resData = await res.json().catch(() => ({}));
+      } catch (edgeErr) {
+        console.warn('[Cargosteads] Edge function network error, trying /api/send-email fallback:', edgeErr);
+      }
 
-      if (res.ok && (resData.id || resData.success)) {
+      // Fallback: Vercel serverless function (/api/send-email)
+      if (!res || !res.ok || !(resData.id || resData.success)) {
+        if (res) console.warn('[Cargosteads] Edge function returned error, trying /api/send-email fallback:', resData);
+        const fallbackRes = await fetch('/api/send-email', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(emailPayload),
+        });
+        const fallbackData = await fallbackRes.json().catch(() => ({}));
+        if (fallbackRes.ok && (fallbackData.id || fallbackData.success)) {
+          res = fallbackRes;
+          resData = fallbackData;
+        } else if (!res) {
+          res = fallbackRes;
+          resData = fallbackData;
+        }
+      }
+
+      if (res && res.ok && (resData.id || resData.success)) {
         log(`✅ ${tracking_number}: status → ${status} | Email sent to ${client_email}`);
         showEmailResultDialog({ success: true, email: client_email, tracking: tracking_number });
       } else {
-        const errMsg = resData?.message || resData?.error || `HTTP ${res.status}`;
-        console.error('[Email] ✗ Failed:', resData);
+        const errMsg = resData?.message || resData?.error || `HTTP ${res ? res.status : 'Error'}`;
+        console.error('[Cargosteads] ✗ Email failed:', resData);
         showEmailResultDialog({ success: false, email: client_email, tracking: tracking_number, errMsg: `Email error: ${errMsg}` });
       }
     } catch (fetchErr) {
-      console.error('[Email] ✗ Network error:', fetchErr);
+      console.error('[Cargosteads] ✗ Network error:', fetchErr);
       log(`⚠️ ${tracking_number}: network error sending email`);
       showEmailResultDialog({ success: false, email: client_email, tracking: tracking_number, errMsg: fetchErr.message || 'Network error' });
     }

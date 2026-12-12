@@ -271,7 +271,8 @@ function buildEmailHtml(p: {
         <table width="100%" cellpadding="0" cellspacing="0" border="0"><tr>
           <td style="width:50%;padding-right:16px;">
             <p style="margin:0 0 6px;color:#374151;font-size:13px;font-weight:700;">📧 Customer Support</p>
-            <a href="mailto:contact@cargosteads.com" style="color:#FF8C00;font-size:13px;text-decoration:none;font-weight:600;">contact@cargosteads.com</a>
+            <a href="mailto:contact@cargosteads.com" style="color:#FF8C00;font-size:13px;text-decoration:none;font-weight:600;">contact@cargosteads.com</a><br>
+            <a href="tel:+19012104521" style="color:#374151;font-size:12px;text-decoration:none;font-weight:600;">+1 (901) 210-4521</a>
           </td>
           <td style="width:50%;padding-left:16px;border-left:1px solid #e5e7eb;">
             <p style="margin:0 0 6px;color:#374151;font-size:13px;font-weight:700;">🌐 Track Online</p>
@@ -341,11 +342,16 @@ Deno.serve(async (req: Request) => {
     status?: string;
     status_reason?: string;
     client_email?: string;
+    to?: string;
     updated_at?: string;
+    html?: string;
+    subject?: string;
   };
 
+  const recipientEmail = (shipment.client_email || shipment.to || "").trim();
+
   // Validation
-  if (!shipment.client_email) {
+  if (!recipientEmail) {
     return new Response(JSON.stringify({ error: "No client_email provided" }), {
       status: 400, headers: { "Content-Type": "application/json", ...CORS_HEADERS },
     });
@@ -356,7 +362,7 @@ Deno.serve(async (req: Request) => {
     });
   }
 
-  const html = buildEmailHtml({
+  const html = shipment.html || buildEmailHtml({
     tracking_number: shipment.tracking_number ?? "",
     status:          shipment.status          ?? "Unknown",
     status_reason:   shipment.status_reason   ?? "",
@@ -372,7 +378,7 @@ Deno.serve(async (req: Request) => {
     "Delivered":        `Delivered! Your Shipment Has Arrived — ${shipment.tracking_number}`,
     "On Hold":          `Shipment On Hold — ${shipment.tracking_number}`,
   };
-  const subject = subjectMap[shipment.status ?? ""] || `Shipment Update: ${shipment.status} — ${shipment.tracking_number}`;
+  const subject = shipment.subject || subjectMap[shipment.status ?? ""] || `Shipment Update: ${shipment.status} — ${shipment.tracking_number}`;
 
   // ── Send via Resend API ────────────────────────────────────────────────────
   const resendRes = await fetch("https://api.resend.com/emails", {
@@ -382,17 +388,18 @@ Deno.serve(async (req: Request) => {
       "Content-Type":  "application/json",
     },
     body: JSON.stringify({
-      from:    `${FROM_NAME} <${FROM_EMAIL}>`,
-      to:      [shipment.client_email],
-      subject: subject,
-      html:    html,
+      from:     `${FROM_NAME} <${FROM_EMAIL}>`,
+      reply_to: FROM_EMAIL,
+      to:       [recipientEmail],
+      subject:  subject,
+      html:     html,
     }),
   });
 
   const resendData = await resendRes.json().catch(() => ({}));
 
   if (!resendRes.ok) {
-    console.error(`[OSC] Resend error (${resendRes.status}):`, JSON.stringify(resendData));
+    console.error(`[Cargosteads] Resend error (${resendRes.status}):`, JSON.stringify(resendData));
     const errMsg = (resendData as Record<string,string>)?.message || (resendData as Record<string,string>)?.error || "Email send failed";
     return new Response(JSON.stringify({ error: errMsg, detail: resendData }), {
       status: 502,
@@ -400,7 +407,7 @@ Deno.serve(async (req: Request) => {
     });
   }
 
-  console.log(`[OSC] ✅ Email sent via Resend → ${shipment.client_email} | ${shipment.tracking_number} | ${shipment.status}`);
+  console.log(`[Cargosteads] ✅ Email sent via Resend → ${recipientEmail} | ${shipment.tracking_number} | ${shipment.status}`);
 
   return new Response(
     JSON.stringify({ success: true, id: (resendData as Record<string,string>).id }),

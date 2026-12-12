@@ -20,6 +20,10 @@ export default async function handler(req, res) {
 
     // ── Resend API ─────────────────────────────────────────────────────────────
     const RESEND_API_KEY = process.env.RESEND_API_KEY;
+    if (!RESEND_API_KEY) {
+      console.error('[Cargosteads] Missing RESEND_API_KEY environment variable.');
+      return res.status(500).json({ error: 'RESEND_API_KEY is not configured on the server.' });
+    }
 
     const toAddresses = Array.isArray(recipient) ? recipient : [recipient];
 
@@ -30,7 +34,8 @@ export default async function handler(req, res) {
         'Content-Type': 'application/json'
       },
       body: JSON.stringify({
-        from: 'Cargosteads <onboarding@resend.dev>',
+        from: 'Cargosteads <contact@cargosteads.com>',
+        reply_to: 'contact@cargosteads.com',
         to: toAddresses,
         subject: emailSubject,
         html: emailHtml
